@@ -19,6 +19,13 @@ https://github.com/eclipseempire/hkmc-chargeport-button (MIT, Copyright (c) 2026
 Taylor): the body control service's `requestChargeLockDoor(false)` and the system service's
 `getGearPStatus()`. Kilowatch's code (`ChargePort`) is its own.
 
+## canair
+
+`notes/climate-wake-carryover.md` summarizes findings from canair's vehicle research on the 2017
+Hyundai Ioniq Electric, https://github.com/philipkocanda/canair (vehicle profiles: Copyright (c)
+2025-2026 The canair contributors, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/),
+reworded and shortened. None of its code or data is in Kilowatch.
+
 ## Images
 
 `app/assets/car_top.png`: see `app/assets/NOTICE.md`.

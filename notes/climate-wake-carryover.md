@@ -140,3 +140,28 @@ Sources: github.com/tylerharvey/egmpdbc (branch `testing`, `ioniq5-2022.dbc`, no
 - **To settle it:** record the wire during one of our timer starts: silent, F0 or C0.
 - **12 V:** they saw a start accepted but climate not come on at 12.0-12.1 V; at 12.7 V and up it did. Check the 12 V level when a start fails.
 - **Hardware way round (untested):** their adapter could wake the car, then Kilowatch asks for climate as it does today.
+
+## What canair's research adds (2026-12-28)
+
+Source: github.com/philipkocanda/canair (commit 60667d7), `profiles/hyundai-ioniq-ae-ev/research`, by the canair contributors, CC BY 4.0; summarized here in our own words. It's about the **original 2017 Ioniq Electric (AE)**, an older platform than the Ioniq 5, and mostly read from that car's control unit software, not tried on a car. Leads for us, not facts about this car. Its Ioniq 5 profile is mostly values from OBDb, marked unverified. **[code, another car]** unless marked.
+
+- **The car may have its own alarm clock.** The VCU keeps the time while parked and sets an alarm for the next scheduled event. That the alarm really powers the car up isn't shown there either.
+- **A departure needs the cable the whole time.** Fits what our telematics app says ("Unpluged Cable"). So a departure could at most wake an unplugged car, not heat it.
+- **A remote climate start has its own unplugged path,** which a departure doesn't. That is the kind of request that ran here, unplugged. There it also needs Park, not READY, and one state from the gateway whose meaning isn't known.
+- **Relay mode 1 ("immediate") blocks a climate start** until a new climate request comes with another mode. Our run that worked used mode 0; the failed tries went 0, 3, 1. It isn't why those failed (the network never came on), but a retry shouldn't end on 1.
+- **Climate has an energy allowance by battery level:** small up to about 15 %, no real limit above about 50 %. What happens past it isn't known.
+- **Traffic on the OBD port wakes the gateway,** as ordinary head-unit traffic does on an Ioniq 5 (section above). The same picture: any traffic wakes the car, and after our timer the head unit most likely sends none.
+
+### Test: does a departure wake an unplugged car?
+
+Next step 3 above, spelled out. Uses only `setDepartTimeNClimateSet`, already reviewed. Not run yet.
+
+1. Note the car's departures as they are, to put back afterwards.
+2. Unplugged, battery well above 50 %, no timed climate set (our timer would wake the head unit too).
+3. Set one departure, climate on, **at least 4 h after switching off**: for about the first 2 h the car wakes by itself every 30 min or so (reason 15), which would look like a yes.
+4. Lock it and leave it alone, with the phone app closed, until 30 min after the departure.
+5. Export the logs. In `power.log`, look for a start from about an hour before the departure until 30 min after it, its reason and whether the body bus was valid.
+6. Put the departures back.
+
+- **A start near that time with the bus up:** the car can wake itself for us. Repeat it on another day at another time before believing it. Then try our normal climate request in that start.
+- **No start:** doesn't settle it. The car's network could wake without the head unit being powered, and then we log nothing. Seeing that needs a recording of the wire, or our own timer set for the same minutes.
