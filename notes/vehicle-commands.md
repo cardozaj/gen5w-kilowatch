@@ -203,10 +203,10 @@ Added 2026-12-15 (owner's request: "implement preconditioning, use Launchpad as 
   cancel go to `commands.log` (the keep-alive doesn't, every 5 s).
 - Not on the remote page or the cloud: starting needs READY, i.e. someone in the car.
 - Asking again (0.2.4; Nick, 2026-12-31; not on a car): an Ioniq 6 owner's three starts were never confirmed (7 °C, 38 %, setting on),
-  and L1Z3 heard of one car that stopped taking his device's. His WiCAN firmware (`wicant-i-precondition`, read 2026-12-31) sends the whole
+  and L1Z3 heard of one car that stopped taking their device's. Their WiCAN firmware (`wicant-i-precondition`, read 2026-12-31) sends the whole
   start again, up to 4 times; its notes: the battery controller refuses a start sent right after the setting is turned on and takes a later one, and an
   Ioniq 6 needs about 90 s. Kilowatch sent the station event once. Now the same start goes out again when a try's time is up (the values
-  above, nothing new): three tries, two on an EV6. Not sooner: his device sees the car's own "starting", we only see the indicator, and asking
+  above, nothing new): three tries, two on an EV6. Not sooner: their device sees the car's own "starting", we only see the indicator, and asking
   again could interrupt a start the car has taken. Before each: still cold, 20 % or more, not in utility mode. The first waits until the
   setting has been on for 5 s. `commands.log` has each try with the battery's temperature and level, the setting, the indicator, the heater's power and how
   long the head unit has been up, and how long the car took to confirm.
