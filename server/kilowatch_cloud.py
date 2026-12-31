@@ -522,14 +522,14 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, code, body, ctype="text/html; charset=utf-8", headers=()):
         b = body.encode() if isinstance(body, str) else body
         self.send_response(code)
-        self.send_header("Content-Type", ctype)
+        ("Content-Type", ctype)
         self.send_header("Content-Length", str(len(b)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy", CSP)
-        self.send_header("X-Kilowatch-Version", VERSION)   # so an app can tell which routes this server has
+        self.send_header("X-Kilowatch-Version", VERSION)
         for k, v in headers:
             self.send_header(k, v)
         self.end_headers()
