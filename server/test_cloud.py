@@ -95,7 +95,7 @@ class SelfHosted(unittest.TestCase):
         cls.k, cls.srv, cls.base = start("self")
 
     def test_version_header(self):
-        """every response says the server's version, for apps: pages, JSON and errors alike"""
+        """every response says the server's version: pages, JSON and errors alike"""
         for path in ("/healthz", "/login"):
             with urllib.request.urlopen(self.base + path) as r:
                 self.assertEqual(r.headers["X-Kilowatch-Version"], self.k.VERSION, path)
