@@ -159,6 +159,17 @@ class SelfHosted(unittest.TestCase):
         api(base, "/api/car/ack", {"id": r["commands"][0]["id"], "ok": True, "message": "Limit lowered to 60%"}, tok)
         self.assertIn("Limit lowered to 60%", b.get("/"))
 
+        # not charging: no button, the car's own reason; stopped: Resume; charging again, or an app that doesn't say: Stop
+        for sent, there, gone in (({"can_stop": False, "stop_note": "the car isn't <b>charging"}, "not now, the car isn&#x27;t &lt;b&gt;charging", "Stop charging</button>"),
+                                  ({"can_stop": False}, "not now.", "Stop charging</button>"),
+                                  ({"can_stop": False, "stopped": True}, "Resume charging</button>", "not now"),
+                                  ({"can_stop": True}, "Stop charging</button>", "not now"),
+                                  ({}, "Stop charging</button>", "not now")):
+            api(base, "/api/car/status", dict({"state": "unplugged", "battery": 48, "control": True, "stopped": False}, **sent), tok)
+            page = b.get("/")
+            self.assertIn(there, page)
+            self.assertNotIn(gone, page)
+
         # sessions
         api(base, "/api/car/session", {"start": 1, "end": 1796000000000, "kind": "ac", "soc0": 52, "soc1": 80,
                                       "kwh": 21.7, "place": "Home"}, tok)

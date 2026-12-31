@@ -415,7 +415,10 @@ def car_card(car, csrf):
             out.append("<p style='color:#E8A33A'>%s requested %s: waiting for the car to wake.</p>" % (what, ago(p["created"])))
         elif p["state"] in ("done", "failed") and now() - p["created"] < 86400:
             out.append("<p class=m>%s: %s</p>" % (what, e(p["result"])))
-    if s.get("control"):
+    if s.get("control") and not s.get("stopped") and s.get("can_stop") is False:   # nothing to stop: the car says why, as on its own page
+        note = s.get("stop_note")
+        out.append("<p class=m>Stop charging: not now%s.</p>" % (", " + e(note) if isinstance(note, str) and note else ""))
+    elif s.get("control"):
         kind = "resume" if s.get("stopped") else "stop"
         label = "Resume charging" if kind == "resume" else "Stop charging"
         out.append("<form method=post action='/car/%d/%s'><input type=hidden name=csrf value='%s'>"
